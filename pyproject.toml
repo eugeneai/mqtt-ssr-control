@@ -31,6 +31,9 @@ keywords = ["mqtt", "simplescreenrecorder", "screen-recording", "automation", "r
 dependencies = [
     "paho-mqtt>=2.1.0",
     "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.1",
+    "requests>=2.31.0",
+    "websockets>=12.0",
 ]
 requires-python = ">=3.8"
 
@@ -68,7 +71,7 @@ ssr-mqtt-controller = "simplescreenrecorder_integration.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-packages = {include = ["simplescreenrecorder_integration", "simplescreenrecorder_integration.*"]}
+packages = {find = {where = ["src"], include = ["*"]}}
 
 [tool.setuptools.package-data]
 simplescreenrecorder_integration = [
