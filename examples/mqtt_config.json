@@ -1,0 +1,140 @@
+{
+  "mqtt_config": {
+    "broker": {
+      "host": "localhost",
+      "port": 1883,
+      "keepalive": 60,
+      "client_id": "simplescreenrecorder_controller",
+      "clean_session": true
+    },
+    "authentication": {
+      "username": null,
+      "password": null,
+      "use_tls": false,
+      "ca_cert": null,
+      "client_cert": null,
+      "client_key": null
+    },
+    "topics": {
+      "subscribe": {
+        "recording_control": "recording/control/#",
+        "device_buttons": "device/button/#",
+        "system_commands": "system/command/#"
+      },
+      "publish": {
+        "recording_status": "recording/status",
+        "recording_events": "recording/events",
+        "device_status": "device/status",
+        "system_status": "system/status"
+      }
+    },
+    "recording": {
+      "default_session_id_prefix": "session",
+      "default_topic": "recording",
+      "auto_start_on_connect": false,
+      "auto_stop_on_disconnect": true,
+      "max_duration_minutes": 120
+    },
+    "logging": {
+      "mqtt_log_level": "INFO",
+      "log_mqtt_messages": true,
+      "log_file": "./logs/mqtt_messages.log"
+    },
+    "reconnection": {
+      "max_retries": 10,
+      "retry_delay_seconds": 5,
+      "exponential_backoff": true
+    }
+  },
+  "simplescreenrecorder": {
+    "output_dir": "./recordings",
+    "use_stdin_commands": true,
+    "quality": "medium",
+    "fps": 30,
+    "scale": 1.0,
+    "recording_command": "simplescreenrecorder --start-recording --output-file {output_file} --start-hidden",
+    "stop_command": "simplescreenrecorder --stop-recording"
+  },
+  "device_control": {
+    "leds": {
+      "recording": {
+        "topic": "device/led/recording",
+        "on_value": "ON",
+        "off_value": "OFF",
+        "blink_pattern": "BLINK"
+      },
+      "session": {
+        "topic": "device/led/session",
+        "on_value": "ON",
+        "off_value": "OFF"
+      }
+    },
+    "buttons": {
+      "recording": {
+        "topic": "device/button/recording",
+        "press_value": "PRESSED",
+        "release_value": "RELEASED",
+        "toggle_mode": true
+      },
+      "onair": {
+        "topic": "device/button/onair",
+        "press_value": "PRESSED",
+        "release_value": "RELEASED"
+      }
+    }
+  },
+  "event_handling": {
+    "on_recording_start": {
+      "publish_status": true,
+      "control_led": true,
+      "log_event": true,
+      "notify": false
+    },
+    "on_recording_stop": {
+      "publish_status": true,
+      "control_led": true,
+      "log_event": true,
+      "notify": false
+    },
+    "on_topic_change": {
+      "publish_status": true,
+      "control_led": true,
+      "log_event": true,
+      "notify": false
+    },
+    "on_error": {
+      "publish_status": true,
+      "log_event": true,
+      "notify": true
+    }
+  },
+  "file_management": {
+    "auto_cleanup": {
+      "enabled": true,
+      "max_age_days": 30,
+      "min_free_space_gb": 5
+    },
+    "naming": {
+      "pattern": "{session_id}_{timestamp}_{topic}.mkv",
+      "timestamp_format": "%Y%m%d_%H%M%S"
+    }
+  },
+  "notifications": {
+    "enabled": false,
+    "providers": {
+      "telegram": {
+        "enabled": false,
+        "bot_token": null,
+        "chat_id": null
+      },
+      "email": {
+        "enabled": false,
+        "smtp_server": null,
+        "smtp_port": 587,
+        "username": null,
+        "password": null,
+        "recipient": null
+      }
+    }
+  }
+}

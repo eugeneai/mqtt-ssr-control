@@ -1,0 +1,47 @@
+# SimpleScreenRecorder Integration - Basic Configuration Example
+# This file demonstrates basic configuration options for the integration
+
+# Basic recording settings
+output_dir: "./recordings"           # Directory to save recordings
+use_stdin_commands: true            # Use STDIN commands for control (recommended)
+quality: "medium"                   # Recording quality: high, medium, low
+fps: 30                             # Frames per second
+scale: 1.0                          # Scale factor (0.1 to 2.0)
+
+# Recording quality presets (automatically applied based on 'quality' setting)
+# High: video-bitrate 10000, audio-bitrate 192
+# Medium: video-bitrate 5000, audio-bitrate 128
+# Low: video-bitrate 2000, audio-bitrate 64
+
+# File naming pattern (automatically generated)
+# Pattern: {session_id}_{timestamp}_{topic}.mkv
+# Example: meeting_001_20240115_143000_team_discussion.mkv
+
+# Advanced settings (optional)
+# recording_command: "simplescreenrecorder --start-recording --output-file {output_file} --start-hidden"
+# stop_command: "simplescreenrecorder --stop-recording"
+
+# Logging settings
+logging:
+  level: "INFO"                     # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: null                        # Set to path for file logging, null for console only
+
+# Monitoring settings
+monitoring:
+  check_interval: 5                 # Seconds between status checks
+  max_recording_duration: 3600      # Maximum recording duration in seconds (1 hour)
+  disk_space_threshold: 10          # Minimum free disk space percentage
+
+# Cleanup settings
+cleanup:
+  enabled: true
+  max_age_days: 30                  # Delete recordings older than this
+  min_free_space_gb: 5              # Minimum free space to maintain
+  keep_latest: 10                   # Always keep this many latest recordings
+
+# Notes:
+# 1. The 'quality' setting automatically configures appropriate bitrates
+# 2. STDIN commands provide more reliable control than signals
+# 3. All paths can be absolute or relative to the working directory
+# 4. Set 'use_stdin_commands: false' to use Unix signals instead
