@@ -32,14 +32,14 @@ for req in requirements:
     install_requires.append(req)
 
 setup(
-    name="simplescreenrecorder-mqtt-integration",
+    name="mqtt-ssr-control",
     version="1.0.0",
-    author="MQTT Screen Recording Controller Team",
-    author_email="",
+    author="Evgeny Cherkashin",
+    author_email="eugeneai@irnok.net",
     description="MQTT-based control system for SimpleScreenRecorder",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/simplescreenrecorder-mqtt-integration",
+    url="https://github.com/eugeneai/mqtt-ssr-control",
     packages=find_packages(where="src"),
     package_dir={"": "src"},
     classifiers=[
@@ -99,7 +99,7 @@ setup(
     },
     data_files=[
         (
-            "share/doc/simplescreenrecorder-mqtt-integration",
+            "share/doc/mqtt-ssr-control",
             [
                 "README.md",
                 "LICENSE",
@@ -107,7 +107,7 @@ setup(
             ],
         ),
         (
-            "share/examples/simplescreenrecorder-mqtt-integration",
+            "share/examples/mqtt-ssr-control",
             [
                 "examples/basic_config.yaml",
                 "examples/mqtt_config.json",
@@ -115,9 +115,9 @@ setup(
         ),
     ],
     project_urls={
-        "Bug Reports": "https://github.com/yourusername/simplescreenrecorder-mqtt-integration/issues",
-        "Source": "https://github.com/yourusername/simplescreenrecorder-mqtt-integration",
-        "Documentation": "https://github.com/yourusername/simplescreenrecorder-mqtt-integration/wiki",
+        "Bug Reports": "https://github.com/eugeneai/mqtt-ssr-control/issues",
+        "Source": "https://github.com/eugeneai/mqtt-ssr-control",
+        "Documentation": "https://github.com/eugeneai/mqtt-ssr-control/wiki",
     },
     keywords=[
         "mqtt",

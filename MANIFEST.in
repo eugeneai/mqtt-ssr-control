@@ -1,0 +1,46 @@
+# MANIFEST.in for mqtt-ssr-control package
+# Include additional files in the source distribution
+
+# Include README and documentation
+include README.md
+include LICENSE
+include CHANGELOG.md
+include INSTALL.md
+include *.md
+
+# Include configuration examples
+recursive-include examples *.yaml
+recursive-include examples *.json
+recursive-include examples *.md
+
+# Include documentation files
+recursive-include docs *.md
+
+# Include package data
+recursive-include src/simplescreenrecorder_integration/config *.yaml
+recursive-include src/simplescreenrecorder_integration/config *.json
+recursive-include src/simplescreenrecorder_integration/docs *.md
+
+# Include test files
+recursive-include tests *.py
+recursive-include tests *.txt
+
+# Include example scripts
+include run.py
+include setup.sh
+
+# Exclude development and build artifacts
+exclude .gitignore
+exclude .python-version
+exclude .coverage
+exclude *.log
+exclude *.pyc
+exclude __pycache__
+exclude *.egg-info
+exclude build
+exclude dist
+exclude venv
+exclude .venv
+exclude .env
+exclude recordings
+exclude logs

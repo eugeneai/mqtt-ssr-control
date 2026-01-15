@@ -3,12 +3,12 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "simplescreenrecorder-mqtt-integration"
+name = "mqtt-ssr-control"
 version = "1.0.0"
 description = "MQTT-based control system for SimpleScreenRecorder"
 readme = "README.md"
 authors = [
-    {name = "MQTT Screen Recording Controller Team"}
+    {name = "Evgeny Cherkashin", email = "eugeneai@irnok.net"}
 ]
 license = {text = "MIT"}
 classifiers = [
@@ -59,9 +59,9 @@ full = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/simplescreenrecorder-mqtt-integration"
-Bug-Tracker = "https://github.com/yourusername/simplescreenrecorder-mqtt-integration/issues"
-Documentation = "https://github.com/yourusername/simplescreenrecorder-mqtt-integration/wiki"
+Homepage = "https://github.com/eugeneai/mqtt-ssr-control"
+Bug-Tracker = "https://github.com/eugeneai/mqtt-ssr-control/issues"
+Documentation = "https://github.com/eugeneai/mqtt-ssr-control/wiki"
 
 [project.scripts]
 ssr-mqtt-controller = "simplescreenrecorder_integration.cli:main"

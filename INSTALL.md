@@ -50,8 +50,8 @@ systemctl status mosquitto
 ### Method 1: Using pip (Recommended)
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/simplescreenrecorder-mqtt-integration.git
-cd simplescreenrecorder-mqtt-integration
+git clone https://github.com/eugeneai/mqtt-ssr-control.git
+cd mqtt-ssr-control
 
 # Create virtual environment
 python3 -m venv venv
@@ -68,14 +68,14 @@ python3 -m venv venv
 source venv/bin/activate
 
 # Install from PyPI
-pip install simplescreenrecorder-mqtt-integration
+pip install mqtt-ssr-control
 ```
 
 ### Method 3: Development Installation
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/simplescreenrecorder-mqtt-integration.git
-cd simplescreenrecorder-mqtt-integration
+git clone https://github.com/eugeneai/mqtt-ssr-control.git
+cd mqtt-ssr-control
 
 # Create virtual environment
 python3 -m venv venv
@@ -140,8 +140,8 @@ mkdir -p ~/projects/simplescreenrecorder
 cd ~/projects/simplescreenrecorder
 
 # Clone the repository
-git clone https://github.com/yourusername/simplescreenrecorder-mqtt-integration.git
-cd simplescreenrecorder-mqtt-integration
+git clone https://github.com/eugeneai/mqtt-ssr-control.git
+cd mqtt-ssr-control
 
 # Create virtual environment
 python3 -m venv .venv
@@ -267,10 +267,10 @@ Wants=mosquitto.service
 
 [Service]
 Type=simple
-User=yourusername
-WorkingDirectory=/home/yourusername/projects/simplescreenrecorder
-Environment="PATH=/home/yourusername/projects/simplescreenrecorder/.venv/bin"
-ExecStart=/home/yourusername/projects/simplescreenrecorder/.venv/bin/ssr-mqtt-controller monitor
+User=eugeneai
+WorkingDirectory=/home/eugeneai/projects/simplescreenrecorder/mqtt-ssr-control
+Environment="PATH=/home/eugeneai/projects/simplescreenrecorder/mqtt-ssr-control/.venv/bin"
+ExecStart=/home/eugeneai/projects/simplescreenrecorder/mqtt-ssr-control/.venv/bin/ssr-mqtt-controller monitor
 Restart=on-failure
 RestartSec=10
 
@@ -311,7 +311,7 @@ Version=1.0
 Type=Application
 Name=SimpleScreenRecorder MQTT Controller
 Comment=Control screen recording via MQTT
-Exec=/home/yourusername/projects/simplescreenrecorder/.venv/bin/ssr-mqtt-controller monitor
+Exec=/home/eugeneai/projects/simplescreenrecorder/mqtt-ssr-control/.venv/bin/ssr-mqtt-controller monitor
 Icon=camera-web
 Terminal=true
 Categories=AudioVideo;Recorder;
@@ -321,10 +321,10 @@ Categories=AudioVideo;Recorder;
 Add to crontab (`crontab -e`):
 ```bash
 # Clean up old recordings daily at 2 AM
-0 2 * * * /home/yourusername/projects/simplescreenrecorder/.venv/bin/ssr-mqtt-controller cleanup --days 7 >> /var/log/ssr-cleanup.log 2>&1
+0 2 * * * /home/eugeneai/projects/simplescreenrecorder/mqtt-ssr-control/.venv/bin/ssr-mqtt-controller cleanup --days 7 >> /var/log/ssr-cleanup.log 2>&1
 
 # Check disk space hourly
-0 * * * * /home/yourusername/projects/simplescreenrecorder/.venv/bin/ssr-mqtt-controller disk >> /var/log/ssr-disk.log 2>&1
+0 * * * * /home/eugeneai/projects/simplescreenrecorder/mqtt-ssr-control/.venv/bin/ssr-mqtt-controller disk >> /var/log/ssr-disk.log 2>&1
 ```
 
 ### Network Configuration
@@ -437,7 +437,7 @@ python3 -c "import platform; print(platform.platform())"
 ### Update from Git Repository
 ```bash
 # Navigate to project directory
-cd ~/projects/simplescreenrecorder/simplescreenrecorder-mqtt-integration
+cd ~/projects/simplescreenrecorder/mqtt-ssr-control
 
 # Pull latest changes
 git pull origin main
@@ -453,10 +453,10 @@ sudo systemctl restart ssr-mqtt.service
 ### Update from PyPI
 ```bash
 # Update package
-pip install --upgrade simplescreenrecorder-mqtt-integration
+pip install --upgrade mqtt-ssr-control
 
 # Check version
-pip show simplescreenrecorder-mqtt-integration
+pip show mqtt-ssr-control
 ```
 
 ### Backup Configuration
@@ -476,9 +476,9 @@ rsync -av recordings/ ~/backup/recordings-$(date +%Y%m%d)
 - [Configuration Reference](docs/CONFIGURATION.md)
 
 ### Community
-- [GitHub Issues](https://github.com/yourusername/simplescreenrecorder-mqtt-integration/issues)
-- [Discussion Forum](https://github.com/yourusername/simplescreenrecorder-mqtt-integration/discussions)
-- [Wiki](https://github.com/yourusername/simplescreenrecorder-mqtt-integration/wiki)
+- [GitHub Issues](https://github.com/eugeneai/mqtt-ssr-control/issues)
+- [Discussion Forum](https://github.com/eugeneai/mqtt-ssr-control/discussions)
+- [Wiki](https://github.com/eugeneai/mqtt-ssr-control/wiki)
 
 ### Reporting Issues
 When reporting issues, please include:
@@ -494,4 +494,4 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) file for 
 ---
 
 *Last updated: $(date)*
-*For the latest updates, check the [GitHub repository](https://github.com/yourusername/simplescreenrecorder-mqtt-integration)*
+*For the latest updates, check the [GitHub repository](https://github.com/eugeneai/mqtt-ssr-control)*
